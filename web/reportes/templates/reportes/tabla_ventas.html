@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Ventas</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        h2 { margin-bottom: 15px; }
+        .filtros { margin-bottom: 20px; }
+        .filtros input { padding: 5px; margin-right: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+        tfoot td { font-weight: bold; background: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <h2>Reporte de Ventas</h2>
+
+    <form method="get" class="filtros">
+        <input type="text" name="vendedor" placeholder="Filtrar por vendedor" value="{{ vendedor_filtro }}">
+        <input type="text" name="cliente" placeholder="Filtrar por cliente" value="{{ cliente_filtro }}">
+        <button type="submit">Filtrar</button>
+        <a href="{% url 'tabla_ventas' %}">Limpiar</a>
+    </form>
+
+    <table id="tabla-ventas" class="display">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Vendedor</th>
+                <th>Total Venta</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for venta in ventas %}
+            <tr>
+                <td>{{ venta.id }}</td>
+                <td data-order="{{ venta.fecha|date:'Ymd' }}">{{ venta.fecha }}</td>
+                <td>{{ venta.cliente }}</td>
+                <td>{{ venta.producto }}</td>
+                <td>{{ venta.cantidad }}</td>
+                <td>{{ venta.precio_unitario }}</td>
+                <td>{{ venta.vendedor_nombre }} {{ venta.vendedor_apellido }}</td>
+                <td>{{ venta.total_venta }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="7" style="text-align: right;">Total General:</td>
+                <td>{{ total_general }}</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#tabla-ventas').DataTable({
+                paging: false,
+                searching: false,
+                info: false,
+                order: [[1, 'desc']],
+                dom: 't'
+            });
+        });
+    </script>
+</body>
+</html>
